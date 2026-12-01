@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" fill="none">
+<defs>
+ <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12284f"/><stop offset="1" stop-color="#07152e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1ad"/><stop offset="1" stop-color="#d69a35"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f45a58"/><stop offset="1" stop-color="#9e202d"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2e9b70"/><stop offset="1" stop-color="#10513f"/></linearGradient>
+</defs>
+<path d="M8 42 Q180 115 370 48 T752 48" stroke="#d7b66c" stroke-width="3" opacity=".9"/>
+<g stroke="#d7b66c" stroke-width="2">
+ <path d="M90 62v13M180 86v13M275 89v13M370 63v13M470 66v13M570 80v13M665 60v13"/>
+</g>
+<g>
+ <circle cx="90" cy="80" r="8" fill="#ffdc76"/><circle cx="180" cy="104" r="8" fill="#f36a65"/><circle cx="275" cy="107" r="8" fill="#76d5bc"/>
+ <circle cx="370" cy="81" r="8" fill="#ffdc76"/><circle cx="470" cy="84" r="8" fill="#f36a65"/><circle cx="570" cy="98" r="8" fill="#76d5bc"/><circle cx="665" cy="78" r="8" fill="#ffdc76"/>
+ <g fill="#fff" opacity=".7"><circle cx="87" cy="77" r="2"/><circle cx="177" cy="101" r="2"/><circle cx="272" cy="104" r="2"/><circle cx="367" cy="78" r="2"/><circle cx="467" cy="81" r="2"/><circle cx="567" cy="95" r="2"/><circle cx="662" cy="75" r="2"/></g>
+</g>
+<!-- evergreen branches -->
+<g stroke="#2e8667" stroke-width="8" stroke-linecap="round"><path d="M18 174l74-57M35 189l77-59M675 177l66-56M653 194l76-60"/></g>
+<g fill="#328b69"><path d="M36 155l-20-22 39 10-3-29 29 23 25-13-7 31zM692 158l-20-24 38 11-2-29 27 23 20-13-8 31z"/></g>
+<!-- hanging baubles -->
+<g><path d="M133 90v20M151 98v17M611 89v19M630 82v21" stroke="#e7c77b" stroke-width="2"/><circle cx="133" cy="119" r="10" fill="url(#red)"/><circle cx="151" cy="126" r="8" fill="url(#gold)"/><circle cx="611" cy="116" r="10" fill="#4e9cbb"/><circle cx="630" cy="112" r="8" fill="url(#red)"/></g>
+<!-- Santa sleigh -->
+<g transform="translate(425 102)">
+ <path d="M14 68q54 25 117 0l-11 15H37q-20-3-23-15z" fill="url(#red)" stroke="#f2cc76" stroke-width="4"/>
+ <path d="M30 65q-4-30 28-37 25-6 40 13l-4 24z" fill="#b72d3a"/>
+ <circle cx="69" cy="20" r="19" fill="#f2c7a0"/><path d="M51 18q2-29 31-26 18 2 20 21-25-7-51 5z" fill="#fff"/>
+ <path d="M51 4q19-22 43-4l10 13-17-4-17 2z" fill="#c93642"/><circle cx="94" cy="5" r="7" fill="#fff"/>
+ <path d="M55 32q15 12 32 0l15 29H43z" fill="#fff"/><path d="M49 40q-18 0-18 15 0 9 13 9" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+ <path d="M18 82q48 23 119 1" stroke="#e8c66d" stroke-width="5" stroke-linecap="round"/>
+ <g fill="#e8c66d"><circle cx="44" cy="78" r="4"/><circle cx="71" cy="84" r="4"/><circle cx="99" cy="82" r="4"/></g>
+</g>
+<!-- reindeer silhouette -->
+<g transform="translate(565 104)" fill="#b97842" stroke="#b97842" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M10 30q20-18 46-2l-4 18H17z"/><path d="M48 31l19-16 7 4-11 22"/><path d="M67 16l-3-17m3 17 12-12m-12 12 15 1m-15-1-9-12" fill="none"/><path d="M18 44l-4 25m26-25 3 25m10-25 9 23" fill="none"/><circle cx="74" cy="14" r="3" fill="#fff"/>
+</g>
+<g fill="#fff" opacity=".9"><circle cx="235" cy="30" r="3"/><circle cx="330" cy="135" r="3"/><circle cx="390" cy="20" r="2"/><circle cx="720" cy="30" r="3"/><circle cx="25" cy="90" r="2"/></g>
+</svg>
