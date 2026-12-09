@@ -116,7 +116,7 @@ button.big svg{flex:none}
 
 .gomain{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin:0 0 12px;border:0;border-radius:18px;background:linear-gradient(135deg,#1d4ed8,#0ea5a4);color:#fff;font:800 17px inherit;cursor:pointer}
 </style>
-<script src="sew-core.js?v=20261118"></script><script src="sew-panel.js?v=20261118"></script><script src="weather.js"></script>
+<script src="sew-core.js?v=20261118"></script><script src="sew-panel.js?v=20261118"></script><script src="lunch.js?v=20261209"></script><script src="weather.js"></script>
 <style id="lt-new-year-2027-style">
 
 /* LT NEW YEAR 2027 — visual layer only */
@@ -588,6 +588,16 @@ body.lt-new-year-2027 header.top .ny27-headline{flex:0 1 340px;margin:0 8px}
 }
 
 </style>
+<style>
+.lnc .prh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.lnd{font-size:22px;font-weight:800;line-height:1.2;margin-top:10px}.lns{margin-top:6px;font-size:16px}
+.lnv{display:flex;gap:10px;margin-top:12px}.lnv button{flex:1;min-height:52px;font-size:16px;font-weight:800;border-radius:16px}
+.lnv button.up.on{border-color:var(--ok);box-shadow:0 0 0 3px rgba(22,163,74,.25);color:var(--ok)}.lnv button.dn.on{border-color:var(--rd);box-shadow:0 0 0 3px rgba(210,63,49,.25);color:var(--rd)}
+.lnw{background:rgba(210,63,49,.12);border:1px solid var(--rd);border-radius:16px;padding:10px 12px;margin-bottom:10px;color:var(--rd);font-size:14px}.lnw b{display:block}
+.lnr{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;margin-bottom:8px;min-height:56px;border-radius:16px;padding:10px 14px}
+.lnr.emp{border-style:dashed;opacity:.85}.lnrd small{display:block;color:var(--mu);font-weight:600}.lnrt{flex:1;text-align:right;overflow-wrap:anywhere}.lnrt i{color:var(--ac);font-style:normal;font-weight:800}
+.lnp{display:flex;gap:8px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--bd);font-size:14px}.lnp span:nth-child(2){flex:1;text-align:center;overflow-wrap:anywhere}
+</style>
 </head><body class="lt-new-year-2027">
 <div id="login"><div class="card"><div class="lg" style="flex-wrap:wrap"><button data-l="ru">Русский</button><button data-l="uz">O‘zbekcha</button><button data-l="uzc">Ўзбекча</button><button data-l="kaa">Қарақалпақша</button></div><img class="logo" alt="LT" data-logo>
 <div class="mu" id="lsub" style="margin-bottom:6px"></div><input id="le" data-p="loginPh" autocapitalize="off" autocomplete="username"><div class="pw"><input id="lp" type="password" data-p="passPh" autocomplete="current-password"><button id="eye" type="button" aria-label="show"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -713,6 +723,8 @@ const NAMES={
 };
 const HTML_LANG={ru:'ru',uz:'uz',uzc:'uz-Cyrl',kaa:'kaa'},LOCALE={ru:'ru-RU',uz:'uz-UZ',uzc:'ru-RU',kaa:'ru-RU'};
 let L=(()=>{try{const s=localStorage.getItem('lang');return LANGS.includes(s)?s:'ru'}catch(e){return 'ru'}})();
+Object.assign(I.ru,{lnT:'Обед',lnS:'Расписание блюд',lnToday:'Обед сегодня',lnTomorrow:'Обед завтра',lnNone:'Меню на этот день ещё не добавлено',lnSalad:'Салат',lnSwitch:'В 13:30 карточка сама покажет меню на следующий день',lnLike:'Нравится',lnDis:'Не нравится',lnWarnT:'⚠ Не заполнено меню',lnWarnD:'Добавьте меню на: {d}',lnEdit:'Редактировать меню',lnDish:'Блюдо',lnDishPh:'Например: Плов',lnSaladPh:'Например: Ачичук (необязательно)',lnSave:'Сохранить',lnDel:'Удалить меню',lnDel2:'Нажмите ещё раз, чтобы удалить',lnSaved:'Меню сохранено',lnDeleted:'Меню удалено',lnNeed:'Впишите название блюда',lnErr:'Не получилось. Проверьте интернет и повторите',lnOff:'выходной',lnPast:'Прошедшие дни',lnAdd:'Добавить',lnList:'Ближайшие 14 дней'});
+Object.assign(I.uz,{lnT:'Tushlik',lnS:'Taomlar jadvali',lnToday:'Bugungi tushlik',lnTomorrow:'Ertangi tushlik',lnNone:'Bu kun uchun menyu hali qo‘shilmagan',lnSalad:'Salat',lnSwitch:'Soat 13:30 da karta avtomatik keyingi kun menyusini ko‘rsatadi',lnLike:'Yoqdi',lnDis:'Yoqmadi',lnWarnT:'⚠ Menyu to‘ldirilmagan',lnWarnD:'Menyu qo‘shing: {d}',lnEdit:'Menyuni tahrirlash',lnDish:'Taom',lnDishPh:'Masalan: Palov',lnSaladPh:'Masalan: Achichuk (ixtiyoriy)',lnSave:'Saqlash',lnDel:'Menyuni o‘chirish',lnDel2:'O‘chirish uchun yana bosing',lnSaved:'Menyu saqlandi',lnDeleted:'Menyu o‘chirildi',lnNeed:'Taom nomini yozing',lnErr:'Bo‘lmadi. Internetni tekshirib qayta urining',lnOff:'dam olish',lnPast:'O‘tgan kunlar',lnAdd:'Qo‘shish',lnList:'Yaqin 14 kun'});
 const t=(k,v)=>{let s=(I[L]&&I[L][k])||I.ru[k]||k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const fmt=(o,d=new Date())=>new Intl.DateTimeFormat(LOCALE[L],{timeZone:TZ,...o}).format(d);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -796,7 +808,7 @@ ${resMsg?`<div class="rs ${resMsg.k}"><span class="ic">${resMsg.k==='ok'?'✓':'
 <div class="tiles"><div class="tile"><b>${t('tWork')}</b><span id="tw">${dur(td.W)}</span></div><div class="tile"><b>${t('tBal')}</b><span class="${M.bal>0?'pos':M.bal<0?'neg':''}">${balT(M.bal)}</span></div><div class="tile"><b>${t('tDays')}</b><span>${M.S.att}</span></div></div>
 <div class="trk"><div class="tl" id="tl"></div><div class="tv" id="tv"></div><div class="bar"><i id="bf"></i><span id="nd">${SPOOL}</span></div><div class="ts"><span>${SW.hm(T0.start)}</span><span>${SW.hm(T0.end)}</span></div>
 <div class="tl3"><div class="sp">${SW.hm(T0.start)}–${SW.hm(T0.lunchA)}</div><div style="flex:none;padding:4px 10px;background:#ffffff11">${UTENS} ${SW.hm(T0.lunchA)}–${SW.hm(T0.lunchB)}</div><div class="sp">${SW.hm(T0.lunchB)}–${SW.hm(T0.end)}</div></div></div>
-<div class="card"><b>${t('todayScans')}</b>${todayEv().length?`<div class="tk">${todayEv().map((e,i)=>`<span class="${i%2?'o':'i'}">${dot(i%2)}${hhmm(e.tms)}</span>`).join('')}</div>`:`<div class="mu" style="margin-top:6px">${t('noScans')}</div>`}</div>${prodCard()}`;
+<div class="card"><b>${t('todayScans')}</b>${todayEv().length?`<div class="tk">${todayEv().map((e,i)=>`<span class="${i%2?'o':'i'}">${dot(i%2)}${hhmm(e.tms)}</span>`).join('')}</div>`:`<div class="mu" style="margin-top:6px">${t('noScans')}</div>`}</div>${lunchCard()}${prodCard()}`;
 }
 function tick(){
   if(!prof)return;
@@ -872,10 +884,50 @@ ${P.bonus?`<div class="ln"><span>${t('bonus')}</span><b class="pos">+${money(P.b
 }
 function moreHTML(){
   const it=(go,ic,ti,sub,c)=>`<button class="mi ${c||''}" data-go="${go}"><span class="ic il">${ic}</span><span class="t">${ti}<span>${sub}</span></span><span class="mu">›</span></button>`;
-  return `<h1>${t('nMore')}</h1>`+(isSenior()?it('prod',PIL.robe(54),t('prT'),t('prS'),'g'):'')+it('pay',IL.pay,t('payT'),t('payS'),'g')+(isSenior()?it('tab',IL.tab,t('mTab'),t('mTabS'),''):'')+
+  return `<h1>${t('nMore')}</h1>`+(isCook()?it('lunch','<span style="font-size:34px;line-height:1">🍽</span>',t('lnT'),t('lnS'),'g'):'')+(isSenior()?it('prod',PIL.robe(54),t('prT'),t('prS'),'g'):'')+it('pay',IL.pay,t('payT'),t('payS'),'g')+(isSenior()?it('tab',IL.tab,t('mTab'),t('mTabS'),''):'')+
   `<div class="card"><div class="row" style="align-items:flex-start;gap:14px;margin-bottom:12px"><span class="ic il" style="flex:none;display:block;width:54px;height:54px">${IL.bell}</span><div style="min-width:0"><b style="font-size:17px">${t('pushT')}</b><div class="mu" style="margin-top:4px">${t('pushD')}</div></div></div><button id="pb" style="width:100%"></button><div id="pm" class="mu" style="margin-top:8px"></div></div>`+
   it('lang',IL.lang,t('mLang'),t('mLangS'),'o')+it('out',IL.out,t('logout'),'','r')+`<div class="cr">Created by Miras</div>`;
 }
+
+/* ===== Обед: меню (lunch_menu), лайки/дизлайки ===== */
+const isCook=()=>!!prof&&prof.cook===true;
+let lMenu={},lRaw={day:'',docs:[]},lUn=null,lvUn=null,lStats={},lArm='',lShown='';
+const lunchRedraw=()=>{if(prof&&!busy&&!$('ov')&&(tab==='home'||tab==='lunch'))render()};
+function lunchCount(day){const m=lMenu[day],ver=(m&&m.ver)||'',me=auth.currentUser&&auth.currentUser.uid;let up=0,down=0,mine=0;
+ if(lRaw.day===day)lRaw.docs.forEach(v=>{if((v.ver||'')!==ver)return;if(v.v===1)up++;else if(v.v===-1)down++;if(v.id===me)mine=v.v});return {up,down,mine}}
+function lunchVotes(){const day=LUNCH.target().day;if(lvUn&&lRaw.day===day)return;if(lvUn){lvUn();lvUn=null}lRaw={day,docs:[]};
+ lvUn=onSnapshot(collection(db,'lunch_menu',day,'votes'),s=>{lRaw={day,docs:s.docs.map(x=>({...x.data(),id:x.id}))};lunchRedraw()},()=>{lvUn=null})}
+function lunchLive(){if(lUn||!auth.currentUser)return;
+ lUn=onSnapshot(query(collection(db,'lunch_menu'),where('date','>=',LUNCH.addDays(LUNCH.today(),-8))),s=>{lMenu={};s.docs.forEach(x=>lMenu[x.id]=x.data());lunchRedraw()},()=>{lUn=null});lunchVotes()}
+function lunchStop(){if(lUn){lUn();lUn=null}if(lvUn){lvUn();lvUn=null}lMenu={};lRaw={day:'',docs:[]};lStats={};lShown=''}
+function lunchTick(){if(!prof||!auth.currentUser)return;if(!lUn)lunchLive();const d=LUNCH.target().day;if(d!==lShown){lShown=d;lunchVotes();lunchRedraw()}}
+const lunchWarn=()=>{const miss=isCook()?LUNCH.missing(lMenu):[];return miss.length?`<div class="lnw"><b>${t('lnWarnT')}</b>${t('lnWarnD',{d:esc(miss.map(d=>LUNCH.label(d,L)).join(', '))})}</div>`:''};
+function lunchCard(noEdit){
+ const tg=LUNCH.target(),m=lMenu[tg.day],c=lunchCount(tg.day);
+ const body=m?`<div class="lnd">${esc(m.dish)}</div>${m.salad?`<div class="lns">🥗 ${t('lnSalad')}: <b>${esc(m.salad)}</b></div>`:''}<div class="lnv"><button data-lv="1" class="up${c.mine===1?' on':''}">👍 ${t('lnLike')} · ${c.up}</button><button data-lv="-1" class="dn${c.mine===-1?' on':''}">👎 ${t('lnDis')} · ${c.down}</button></div>`:`<div class="mu" style="margin-top:8px">${t('lnNone')}</div>`;
+ return `<div class="card lnc">${noEdit?'':lunchWarn()}<div class="prh"><div><b>🍽 ${t(tg.isToday?'lnToday':'lnTomorrow')}</b><div class="mu">${esc(LUNCH.label(tg.day,L))}</div></div>${isCook()&&!noEdit?`<button class="lnk" data-go="lunch">${t('lnEdit')} ›</button>`:''}</div>${body}<div class="mu" style="margin-top:10px;font-size:12px">${t('lnSwitch')}</div></div>`}
+function lunchHTML(){
+ const td=LUNCH.today(),days=[];for(let i=0;i<14;i++)days.push(LUNCH.addDays(td,i));
+ const row=d=>{const m=lMenu[d],off=LUNCH.SKIP_DOW.includes(LUNCH.dow(d));return `<button class="lnr${m?'':' emp'}" data-ld="${d}"><span class="lnrd"><b>${esc(LUNCH.label(d,L))}</b>${off?`<small>${t('lnOff')}</small>`:''}</span><span class="lnrt">${m?esc(m.dish)+(m.salad?' · 🥗 '+esc(m.salad):''):'<i>'+t('lnAdd')+' +</i>'}</span></button>`};
+ const past=Object.keys(lMenu).filter(d=>d<td).sort().reverse().slice(0,7);
+ return `<h1>${t('lnT')}</h1>${lunchWarn()}${lunchCard(true)}<div class="card"><b>${t('lnList')}</b><div style="margin-top:10px">${days.map(row).join('')}</div></div>`+
+ (past.length?`<div class="card"><b>${t('lnPast')}</b>${past.map(d=>{const s=lStats[d];return `<div class="lnp"><span>${esc(LUNCH.label(d,L))}</span><span>${esc(lMenu[d].dish)}</span><span>${s?'👍 '+s.up+' · 👎 '+s.down:'…'}</span></div>`}).join('')}</div>`:'')+
+ `<button style="width:100%" data-go="more">${t('back')}</button>`}
+async function lunchStats(){const td=LUNCH.today();
+ for(const d of Object.keys(lMenu).filter(x=>x<td).sort().reverse().slice(0,7)){if(lStats[d])continue;
+  try{const s=await getDocs(collection(db,'lunch_menu',d,'votes')),ver=lMenu[d].ver||'';let up=0,down=0;s.docs.forEach(x=>{const v=x.data();if((v.ver||'')!==ver)return;if(v.v===1)up++;else if(v.v===-1)down++});lStats[d]={up,down}}catch(e){}}
+ lunchRedraw()}
+function lunchSheet(day){
+ const m=lMenu[day]||null;lArm='';
+ ov(`<h3>${esc(LUNCH.label(day,L))}</h3><label>${t('lnDish')}</label><input id="lnDish" maxlength="80" placeholder="${esc(t('lnDishPh'))}" value="${esc(m?m.dish:'')}"><label style="margin-top:8px;display:block">🥗 ${t('lnSalad')}</label><input id="lnSal" maxlength="80" placeholder="${esc(t('lnSaladPh'))}" value="${esc((m&&m.salad)||'')}"><button class="p" id="lnSv" style="width:100%;margin-top:14px">${t('lnSave')}</button>${m?`<button id="lnDl" style="width:100%;margin-top:8px;color:var(--rd);border-color:var(--rd)">${t('lnDel')}</button>`:''}<button style="width:100%;margin-top:8px" data-close>${t('back').replace('← ','')}</button>`);
+ $('lnSv').onclick=async()=>{const dish=LUNCH.clean($('lnDish').value),sal=LUNCH.clean($('lnSal').value);if(!dish){toast(t('lnNeed'));return}
+  const same=m&&m.dish===dish&&(m.salad||'')===sal&&m.ver,v={date:day,dish,ver:same?m.ver:Date.now().toString(36),by:auth.currentUser.uid,byName:String(prof.name||'').slice(0,60),at:serverTimestamp()};if(sal)v.salad=sal;
+  try{await setDoc(doc(db,'lunch_menu',day),v);cov();toast(t('lnSaved'))}catch(e){toast(t('lnErr'))}};
+ const dl=$('lnDl');if(dl)dl.onclick=async()=>{if(lArm!==day){lArm=day;dl.textContent=t('lnDel2');return}
+  try{await deleteDoc(doc(db,'lunch_menu',day));lArm='';cov();toast(t('lnDeleted'))}catch(e){toast(t('lnErr'))}}}
+async function lunchVote(v){const day=LUNCH.target().day,m=lMenu[day];if(!m||!auth.currentUser)return;
+ const ref=doc(db,'lunch_menu',day,'votes',auth.currentUser.uid),cur=lunchCount(day).mine;
+ try{if(cur===v)await deleteDoc(ref);else await setDoc(ref,{v,ver:m.ver||'',at:serverTimestamp()})}catch(e){toast(t('lnErr'))}}
 
 /* ===== Окна ===== */
 function ov(h){cov();const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML='<div class="sh">'+h+'</div>';o.onclick=e=>{if(e.target===o||e.target.closest('[data-close]'))cov()};document.body.appendChild(o)}
@@ -961,7 +1013,7 @@ document.addEventListener('click',e=>{
 
 /* ===== Рендер ===== */
 function nav(){
-  const s=isSenior(),a=nextAct(),b=(k,ic,n)=>`<button data-tab="${k}" class="${(tab==='prod'?'home':tab)===k?'on':''}">${ic}<span>${n}</span></button>`;
+  const s=isSenior(),a=nextAct(),b=(k,ic,n)=>`<button data-tab="${k}" class="${(tab==='prod'?'home':tab==='lunch'?'more':tab)===k?'on':''}">${ic}<span>${n}</span></button>`;
   $('nav').innerHTML=b('home',SVG.home,t('nHome'))+(s?b('panel',SVG.team,t('nPanel')):b('tab',SVG.cal,t('nTab')))+`<button class="fab ${a.type==='out'?'out':''}" id="fab" aria-label="${prof&&prof.btn?'mark':'scan'}">${prof&&prof.btn?TAPI:SVG.scan}</button>`+b('hist',SVG.hist,t('nHist'))+b('more',SVG.more,t('nMore'));
 }
 async function render(){
@@ -973,10 +1025,11 @@ async function render(){
   else if(tab==='more'){m.innerHTML=moreHTML();pushUi()}
   else if(tab==='pay')m.innerHTML=await payHTML();
   else if(tab==='prod')m.innerHTML=prodHTML();
+  else if(tab==='lunch')m.innerHTML=lunchHTML();
   else if(tab==='panel')m.innerHTML=SEWPANEL.html();
   tick();
 }
-async function go(k){cov();tab=k;if(k==='prod'){prodMo=nowMo();prodArm=''}if(k==='tab'){viewMo=nowMo();await Promise.all([loadDoc(viewMo),loadDoc(prevMo(viewMo))])}window.scrollTo(0,0);await render()}
+async function go(k){cov();tab=k;if(k==='lunch')lunchStats();if(k==='prod'){prodMo=nowMo();prodArm=''}if(k==='tab'){viewMo=nowMo();await Promise.all([loadDoc(viewMo),loadDoc(prevMo(viewMo))])}window.scrollTo(0,0);await render()}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='fab'){if(prof&&prof.btn){if(tab!=='home')return go('home');return tapMark()}return scan()}if(b.dataset.tab)go(b.dataset.tab)});
 $('main').addEventListener('click',async e=>{
   const b=e.target.closest('button,[data-day]');if(!b)return;const d=b.dataset;
@@ -987,6 +1040,8 @@ $('main').addEventListener('click',async e=>{
   if(d.pe){const e=prodOf(prodMo||nowMo()).find(x=>x.id===d.pe);return e&&prodSheet({id:e.id,type:e.type,d:e.d,q:e.q,n:e.n,by:e.by,byName:e.byName,at:e.at})}
   if(d.pdel){if(prodArm!==d.pdel){prodArm=d.pdel;toast(t('prDel2'));return render()}return prodDelete(d.pdel)}
   if(d.pmo){const n=d.pmo==='1'?nextMo(prodMo||nowMo()):prevMo(prodMo||nowMo());if(n>nowMo())return;prodMo=n;prodArm='';prodWatch(n);return render()}
+  if(d.lv)return lunchVote(+d.lv);
+  if(d.ld!==undefined)return lunchSheet(d.ld);
   if(d.go){if(d.go==='lang'){L=LANGS[(LANGS.indexOf(L)+1)%LANGS.length];try{localStorage.setItem('lang',L)}catch(e){}applyLang();return}if(d.go==='out'){signOut(auth);return}return go(d.go)}
   if(d.mo){const n=d.mo==='1'?nextMo(viewMo):prevMo(viewMo);if(n>nowMo())return;viewMo=n;await Promise.all([loadDoc(n),loadDoc(prevMo(n))]);render();return}
   if(d.day){await loadDoc(d.day.slice(0,7));daySheet(d.day)}
@@ -1123,15 +1178,15 @@ function initPanel(){
 }
 let lastPing=0;function ping(){const u=auth.currentUser;if(!u||!prof||Date.now()-lastPing<180000)return;lastPing=Date.now();setDoc(doc(db,'hr_sew_profiles',u.uid),{lastSeen:Date.now(),lastDev:(/Android|iPhone|iPad/i.exec(navigator.userAgent)||['ПК'])[0]},{merge:true}).catch(()=>{})}
 onAuthStateChanged(auth,async u=>{
-  if(!u){$('login').style.display='';$('app').style.display='none';prof=null;docs={};rates={};evAll=[];liveStop();SEWPANEL.reset();if(noticeUnsub){noticeUnsub();noticeUnsub=null}noticeShown={};noticePend=[];return}
+  if(!u){$('login').style.display='';$('app').style.display='none';prof=null;docs={};rates={};evAll=[];liveStop();SEWPANEL.reset();lunchStop();if(noticeUnsub){noticeUnsub();noticeUnsub=null}noticeShown={};noticePend=[];return}
   const s=await getDoc(doc(db,'hr_sew_profiles',u.uid)).catch(()=>null);
   if(!s||!s.exists()||s.data().active===false){await signOut(auth);$('lm').textContent=t('noProfile');return}
   prof=s.data();viewMo=nowMo();ping();watchNotices();if(prof.office&&!$('whl')){const l=document.createElement('a');l.id='whl';l.href='index.html';l.textContent='← Склад';l.style.cssText='display:inline-block;margin:0 0 10px;font-weight:800;text-decoration:none';$('app').prepend(l)}$('nm').textContent=prof.name;$('login').style.display='none';$('app').style.display='';
   $('rl').textContent=isSenior()?t('roleS'):t('role');tab='home';
-  await loadAll(true);if(isSenior())initPanel();await render();pushSync();
+  await loadAll(true);if(isSenior())initPanel();lunchLive();await render();pushSync();
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping();if(!document.hidden&&prof&&!busy&&(tab==='home'||tab==='tab'||tab==='hist')){loadAll(true).then(render)}});
-setInterval(tick,1000);
+setInterval(tick,1000);setInterval(lunchTick,20000);
 if(window.WX)WX.state.opts.fallback=()=>cfg&&cfg.latitude?{lat:cfg.latitude,lng:cfg.longitude}:null;setInterval(()=>{if(!document.hidden)ping()},300000);
 applyLang();
 </script><script type="module" src="notify.js?v=20261128"></script>
