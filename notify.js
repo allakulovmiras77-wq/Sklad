@@ -1,3 +1,4 @@
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 // LT Склад — уведомления и новости. Подключается одной строкой на всех панелях.
 // Все: колокольчик 🔔, входящие новости, включение push на телефоне.
 // Владелец: вкладка «Отправить» — выбор получателей (группы и отдельные люди) и история рассылок.
@@ -99,11 +100,12 @@ async function doSend(){if(busy)return;const title=fTitle.trim(),body=fBody.trim
 async function draw(){let m=document.getElementById('ltn-m');if(!open){if(m)m.remove();bell();return}
  if(!m){m=document.createElement('div');m.id='ltn-m';m.onclick=e=>{if(e.target===m){open=false;draw()}};document.body.appendChild(m)}
  const sc=m.querySelector('.ltn-s'),top=sc?sc.scrollTop:0,ps=await pushState();
- const tabs=[['inbox','🔔 '+t('inbox')]].concat(isAdm?[['send','✉️ '+t('send')],['hist','🕘 '+t('hist')]]:[]);
+ const tabs=[['inbox','🔔 '+t('inbox')]].concat(isAdm?[['send','✉️ '+t('send')],['hist','🕘 '+t('hist')],['telegram','✈ Telegram']]:[]);
  let body='';
  if(tab==='inbox'){markSeen();bell();
   const pm={on:'<div class="ltn-ok">✅ '+t('pushDone')+'</div>',off:'<button class="ltn-btn b" id="ltn-pe">🔔 '+t('pushOn')+'</button>',deny:'<div class="ltn-er">'+t('pushDeny')+'</div>',no:'<div class="ltn-c"><small>'+t('pushNo')+'</small></div>',ios:'<div class="ltn-c"><small>'+t('ios')+'</small></div>'}[ps]||'';
   body=pm+(inbox.length?inbox.map(x=>{const k=KIND[x.kind]||KIND.news;return '<div class="ltn-c'+''+'"><h4>'+k.ic+' '+esc(x.title)+'</h4><p>'+esc(x.body)+'</p><small>'+t(k.k)+' · '+fd(ms(x.at))+'</small></div>'}).join(''):'<div class="ltn-c"><small>'+t('empty')+'</small></div>')}
+ else if(tab==='telegram'&&isAdm){body='<div id="lt-tg"></div>'}
  else if(tab==='send'){await loadPeople();
   const q=find.trim().toLowerCase(),L=people.filter(p=>!q||p.name.toLowerCase().includes(q));
   body=res+'<div class="ltn-ch">'+[['update','🆕 Обновление'],['news','📢 Новость'],['important','⚠️ Важно']].map(x=>'<button data-k="'+x[0]+'" class="'+(kind===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'
@@ -115,6 +117,7 @@ async function draw(){let m=document.getElementById('ltn-m');if(!open){if(m)m.re
    +'<button class="ltn-btn" id="ltn-go"'+(busy?' disabled':'')+'>📨 Отправить'+(sel.size?' ('+sel.size+')':'')+'</button>'}
  else{await loadHist();body=hist.length?hist.map(x=>{const k=KIND[x.kind]||KIND.news,s=x.stats;return '<div class="ltn-c"><h4>'+k.ic+' '+esc(x.title)+'</h4><p>'+esc(x.body)+'</p><small>'+fd(ms(x.at))+' · получателей: '+(x.n||(x.uids||[]).length)+(s?' · push: '+s.sent+'/'+s.total:' · push ожидает отправки')+'</small><div><button class="ltn-x" data-d="'+x.id+'" style="margin-top:8px">🗑 Удалить</button></div></div>'}).join(''):'<div class="ltn-c"><small>Рассылок ещё не было</small></div>'}
  m.innerHTML='<div id="ltn-p"><div class="ltn-h"><b>🔔 '+t('news')+'</b><button class="ltn-x" id="ltn-cl">✕ '+t('close')+'</button></div><div class="ltn-t">'+tabs.map(x=>'<button data-t="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div><div class="ltn-s">'+body+'</div></div>';
+ if(tab==='telegram'&&isAdm)renderTelegram(m.querySelector('#lt-tg'));
  const s2=m.querySelector('.ltn-s');if(s2)s2.scrollTop=top;
  m.querySelector('#ltn-cl').onclick=()=>{open=false;draw()};
  m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;res='';draw()});
@@ -130,8 +133,16 @@ async function draw(){let m=document.getElementById('ltn-m');if(!open){if(m)m.re
 
 function start(u){me=u;isAdm=String(u.email||'').toLowerCase()===ADMIN;css();bell();listen();pushSync();
  try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
-function stop(){me=null;isAdm=false;inbox=[];people=[];pLoaded=false;sel=new Set();open=false;if(unsub){unsub();unsub=null}const m=document.getElementById('ltn-m');if(m)m.remove();bell()}
+function stop(){tgText='';tgPhotos=[];tgId=null;tgStatus='';me=null;isAdm=false;inbox=[];people=[];pLoaded=false;sel=new Set();open=false;if(unsub){unsub();unsub=null}const m=document.getElementById('ltn-m');if(m)m.remove();bell()}
 
 let tries=0;(function boot(){const a=getApps()[0];if(!a){if(++tries<80)return setTimeout(boot,300);return}
  app=a;auth=getAuth(app);db=getFirestore(app);
  onAuthStateChanged(auth,u=>{if(u)start(u);else stop()})})();
+
+let tgText='',tgPhotos=[],tgBusy=false,tgStatus='',tgId=null;
+function renderTelegram(root){if(!root)return;root.innerHTML='<div class="ltn-c"><b>Telegram · Рабочая группа</b><p>Текст, фото или фото с текстом. До 10 фотографий.</p><textarea id="tg-text" class="ltn-in" rows="5" maxlength="4096" placeholder="Любое сообщение"></textarea><input id="tg-file" type="file" accept="image/*" multiple class="ltn-in"><div id="tg-preview"></div><button id="tg-send" class="ltn-btn">Отправить в Telegram</button><button id="tg-history" class="ltn-btn b">История Telegram</button><p id="tg-status"></p><div id="tg-log"></div></div>';
+const q=id=>root.querySelector('#tg-'+id),call=(name,data)=>httpsCallable(getFunctions(app,'us-central1'),name,{timeout:130000})(data);q('text').value=tgText;q('status').textContent=tgStatus;q('text').oninput=e=>{tgText=e.target.value;tgId=null};
+function preview(){q('preview').replaceChildren();tgPhotos.forEach((src,i)=>{const img=document.createElement('img');img.src=src;img.style.cssText='width:90px;height:90px;object-fit:cover;margin:4px';const b=document.createElement('button');b.textContent='✕';b.disabled=tgBusy;b.onclick=()=>{tgPhotos.splice(i,1);tgId=null;preview()};q('preview').append(img,b)});q('send').disabled=tgBusy;q('file').disabled=tgBusy;q('text').disabled=tgBusy;}preview();
+q('file').onchange=async e=>{const fs=[...e.target.files];if(fs.length+tgPhotos.length>10){q('status').textContent='Максимум 10 фото';return;}tgBusy=true;preview();try{for(const f of fs){const bitmap=await createImageBitmap(f);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bitmap.width*scale));c.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bitmap,0,0,c.width,c.height);bitmap.close();const data=c.toDataURL('image/jpeg',0.75);if(data.length>2600000||tgPhotos.reduce((a,b)=>a+b.length,0)+data.length>10500000)throw Error('Слишком большой объём фотографий');tgPhotos.push(data);tgId=null;}}catch(e){tgStatus=e.message;q('status').textContent=tgStatus;}finally{tgBusy=false;preview();q('file').value='';}};
+q('send').onclick=async()=>{if(tgBusy||!isAdm||(!tgText.trim()&&!tgPhotos.length))return;if(!confirm('Отправить сообщение в рабочую группу Telegram?'))return;tgBusy=true;preview();tgId=tgId||crypto.randomUUID();tgStatus='Отправляем…';q('status').textContent=tgStatus;try{await call('ltTelegramSend',{id:tgId,text:tgText,files:tgPhotos});tgStatus='Отправлено';tgText='';tgPhotos=[];tgId=null;}catch(e){tgStatus=e.message||'Ошибка отправки';}finally{tgBusy=false;const current=document.querySelector('#lt-tg');if(current)renderTelegram(current);}};
+q('history').onclick=async()=>{try{const r=await call('ltTelegramHistory',{});q('log').replaceChildren();for(const v of r.data){const p=document.createElement('p');p.textContent=new Date(v.at).toLocaleString()+' · '+v.status+' · фото: '+v.count+' · '+v.text;q('log').append(p);}}catch(e){q('log').textContent=e.message;}};}
