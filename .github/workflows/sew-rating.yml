@@ -1,0 +1,19 @@
+name: Sewing attendance rating
+on:
+  schedule:
+    - cron: '40 4 * * 1-6'    # 09:40 Ташкент
+    - cron: '40 8 * * 1-6'    # 13:40 Ташкент
+    - cron: '20 13 * * 1-6'   # 18:20 Ташкент (после авто-НБ)
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install firebase-admin@12 --no-save
+      - name: Count rating
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/sew-rating.cjs
