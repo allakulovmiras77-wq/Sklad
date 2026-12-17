@@ -25,7 +25,9 @@ jobs:
           printf '%s' "$VAPID_PRIVATE_KEY" > "$RUNNER_TEMP/office-vapid.txt"
           firebase functions:secrets:set OFFICE_VAPID_PRIVATE_KEY --project lider-tekstil --data-file "$RUNNER_TEMP/office-vapid.txt" --non-interactive
           rm "$RUNNER_TEMP/office-vapid.txt"
-          firebase deploy --project lider-tekstil --config firebase.office.json --only functions:office,firestore:rules,firestore:indexes,storage --non-interactive
+          firebase deploy --project lider-tekstil --config firebase.office.json --only firestore:rules,firestore:indexes,storage --non-interactive
+          firebase deploy --project lider-tekstil --config firebase.office.json --only firestore:rules,firestore:indexes,storage --non-interactive
+          firebase deploy --project lider-tekstil --config firebase.office.json --only functions:office:officeAction,functions:office:officeMediaCleanup,functions:office:officeChatNotify,functions:office:officeTaskReminder --non-interactive --force
       - uses: google-github-actions/setup-gcloud@v2
       - name: Configure authenticated media download CORS
         env:
