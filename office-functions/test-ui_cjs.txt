@@ -1,0 +1,28 @@
+'use strict';
+const vm=require('node:vm');
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../office.js'),'utf8').replace(/^import .*$/gm,'');
+const noop=()=>{};
+const ctx={assert,console,URL,URLSearchParams,Intl,Date,Map,Set,Number,Math,Array,String,Promise,document:{querySelectorAll:()=>[],addEventListener:noop},window:{addEventListener:noop},location:{search:''},initializeApp:noop,getAuth:noop,getFirestore:noop,getStorage:noop,getFunctions:noop,httpsCallable:noop,onAuthStateChanged:noop,startOfficePresence:noop,setInterval:noop};
+vm.runInNewContext(source+`
+ state.uid='u';
+ assert.equal(dateKey(Date.parse('2026-12-17T23:00:00Z')),'2026-12-18');
+ assert.equal(online('u'),'');
+ state.presence.set('u',Date.now());assert.equal(online('u'),'В сети');
+ const t={id:'a',status:'open',title:'<script>',creatorUid:'v',assigneeUid:'u',dueAt:Date.now()-1000};
+ assert.ok(taskCard(t,Date.now()).includes('Просрочено'));
+ assert.ok(taskCard(t,Date.now()).includes('&lt;script&gt;'));
+ assert.ok(taskCard({...t,status:'done'},Date.now()).includes('Выполнено'));
+ const m={id:'m',senderUid:'u',createdAt:Date.now(),text:'<script>',attachments:Array.from({length:5},(_,i)=>({kind:'image',size:1024,name:'file'+i,thumb:'data:image/jpeg;base64,AAAA'}))};
+ const h=messageHtml(m,{kind:'direct'});
+ assert.ok(h.includes('collage five')); assert.equal((h.match(/data-act="media"/g)||[]).length,5); assert.ok(h.includes('&lt;script&gt;'));
+ assert.ok(h.includes('receipt sent'));assert.ok(h.includes('data-act="message-menu"'));assert.ok(h.includes('select-dot'));
+ const read=messageHtml({...m,readBy:{v:Date.now()},editedAt:Date.now(),forwardedFrom:'v'},{kind:'direct'});
+ assert.ok(read.includes('receipt read'));assert.ok(read.includes('изменено'));assert.ok(read.includes('Переслано от'));
+ state.people.set('v',{uid:'v',name:'Анна'});assert.ok(!ownMessage({...m,senderUid:'v'}));assert.equal(receiptCount({...m,readBy:{v:Date.now(),u:Date.now()}}),1);
+ assert.equal(canPin({kind:'group',ownerUid:'v',admins:{u:['edit']}}),false);assert.equal(canPin({kind:'group',ownerUid:'v',admins:{u:['pin']}}),true);
+ assert.ok(ctxItem('edit-message','Редактировать','edit','<bad>').includes('&lt;bad&gt;'));
+ console.log('PASS: read marks, editing/forward metadata, permissions, selection controls');
+ console.log('PASS: local date, privacy status, task display, escaped text, five-image collage');
+`,ctx);
