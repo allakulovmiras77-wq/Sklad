@@ -1,0 +1,36 @@
+name: Deploy LT Office
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix office-functions
+      - run: npm install -g firebase-tools
+      - name: Deploy isolated office functions and database rules
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: |
+          test -n "$SA_JSON" || { echo "Missing FIREBASE_SERVICE_ACCOUNT"; exit 1; }
+          test -n "$VAPID_PRIVATE_KEY" || { echo "Missing VAPID_PRIVATE_KEY"; exit 1; }
+          umask 077
+          printf '%s' "$SA_JSON" > "$RUNNER_TEMP/office-sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/office-sa.json"
+          printf '%s' "$VAPID_PRIVATE_KEY" > "$RUNNER_TEMP/office-vapid.txt"
+          firebase functions:secrets:set OFFICE_VAPID_PRIVATE_KEY --project lider-tekstil --data-file "$RUNNER_TEMP/office-vapid.txt" --non-interactive
+          rm "$RUNNER_TEMP/office-vapid.txt"
+          firebase deploy --project lider-tekstil --config firebase.office.json --only functions:office,firestore:rules,firestore:indexes,storage --non-interactive
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Configure authenticated media download CORS
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          gcloud auth activate-service-account --key-file "$RUNNER_TEMP/office-sa.json"
+          gcloud storage buckets update gs://lider-tekstil.firebasestorage.app --cors-file=office-cors.json
+          rm -f "$RUNNER_TEMP/office-sa.json"
