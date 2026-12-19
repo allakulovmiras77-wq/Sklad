@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#101c30"><title>LT СКЛАД · Офис</title>
+<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="office.css?v=6">
+<style>@media(max-width:410px){.team-link{display:none!important}}</style>
+</head>
+<body>
+<div id="office" class="office">
+ <header class="topbar">
+  <a class="back" href="index.html" aria-label="Назад в LT Склад">‹</a>
+  <a class="brand" href="index.html"><img src="icon-192.png" alt=""><span><b>LT СКЛАД</b><small>Офис</small></span></a>
+  <nav class="topnav" aria-label="Разделы"><button type="button" data-act="tab" data-tab="tasks" class="active"><span data-icon="check-square"></span>Задачи <i id="taskBadge" hidden></i></button><button type="button" data-act="tab" data-tab="chat"><span data-icon="message"></span>Чаты</button></nav>
+  <button class="icon-btn settings-btn" data-act="settings" aria-label="Настройки офиса"><span data-icon="settings"></span></button>
+  <a class="icon-btn team-link" href="team.html" title="LT Команда" aria-label="LT Команда"><span data-icon="users"></span></a><div id="myAvatar" class="me-avatar">LT</div>
+ </header>
+ <main id="mainArea" class="main-area"><div class="loading"><div class="spinner"></div><strong>Подключение к рабочему пространству</strong><small>Проверяем доступ сотрудника</small></div></main>
+</div>
+<dialog id="modal"><div id="modalContent"></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>try{const p=sessionStorage.getItem("lt-main-page");if(p==="indexx1.html")document.querySelectorAll('a[href="index.html"]').forEach(a=>a.href=p)}catch{}</script><script type="module" src="office.js?v=7"></script>
+</body></html>
