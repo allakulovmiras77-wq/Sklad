@@ -1,0 +1,87 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function staff() {
+      return request.auth != null && (request.auth.token.email.lower() == 'lidertekstil10@gmail.com'
+        || (firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.get('blocked', false) == false));
+    }
+    function chat(chatId) { return firestore.get(/databases/(default)/documents/office_chats/$(chatId)).data; }
+    function member(chatId) { return staff() && request.auth.uid in chat(chatId).members; }
+    function image() { return request.resource.contentType.matches('image/(jpeg|png|webp|gif|avif|bmp|heic|heif)'); }
+    function video() { return request.resource.contentType.matches('video/.*'); }
+    function validMedia() {
+      return request.resource.size > 0 && ((image() || video()) && request.resource.size <= 30 * 1024 * 1024
+        || !(image() || video()) && request.resource.size <= 25 * 1024 * 1024);
+    }
+    function groupEditor(chatId) {
+      let c = chat(chatId);
+      return staff() && request.auth.uid in c.members && c.kind == 'group' && (c.ownerUid == request.auth.uid
+        || 'edit' in c.admins.get(request.auth.uid, []));
+    }
+    match /office_media/{chatId}/{uid}/{messageId}/{fileId} {
+      allow get: if member(chatId);
+      allow list: if false;
+      allow create: if member(chatId) && request.auth.uid == uid && validMedia();
+      allow update, delete: if false;
+    }
+    match /office_group_images/{chatId}/{uid}/{fileId} {
+      allow get: if member(chatId);
+      allow list: if false;
+      allow create: if groupEditor(chatId) && request.auth.uid == uid && image() && request.resource.size > 0 && request.resource.size <= 2 * 1024 * 1024;
+      allow update, delete: if false;
+    }
+
+    // Team media: no public download URLs, only authenticated reads.
+    function teamMe() {
+      return firestore.get(/databases/(default)/documents/hub_people/$(request.auth.uid)).data;
+    }
+    function teamActive() {
+      return request.auth != null && teamMe().activeUntil > request.time.toMillis()
+        && teamMe().role in ['office','sew'];
+    }
+    function upload(id) {
+      return firestore.get(/databases/(default)/documents/hub_uploads/$(id)).data;
+    }
+    function prepared(id,scope,path) {
+      let u = upload(id);
+      return teamActive() && u.uid == request.auth.uid && u.scope == scope && u.path == path
+        && u.status == 'pending' && u.expiresAt > request.time.toMillis()
+        && request.resource.size == u.size && request.resource.size > 0
+        && request.resource.contentType == u.mime;
+    }
+    function teamChatMember(id) {
+      return teamActive() && request.auth.uid in
+        firestore.get(/databases/(default)/documents/hub_chats/$(id)).data.members;
+    }
+    function teamStoryVisible(id,uid) {
+      let s = firestore.get(/databases/(default)/documents/hub_stories/$(id)).data;
+      let p = teamMe();
+      return teamActive() && s.ownerUid == uid && s.expiresAt > request.time.toMillis() && s.deleting == false &&
+        (s.ownerUid == request.auth.uid ||
+          (s.role == 'sew' && (p.role == 'sew' || p.role == 'office' && p.prefs.get('seeSewStories', false))) ||
+          (s.role == 'office' && (
+            s.audience == 'selected' && request.auth.uid in s.selected ||
+            s.audience != 'selected' && (p.role == 'office' || s.audience == 'all'))));
+    }
+    match /hub_story_media/{uid}/{id} {
+      allow get: if teamStoryVisible(id,uid);
+      allow create: if request.auth != null && request.auth.uid == uid &&
+        prepared(id,'story','hub_story_media/'+uid+'/'+id) &&
+        request.resource.size <= 15 * 1024 * 1024 && (image() || video());
+      allow list, update, delete: if false;
+    }
+    match /hub_chat_media/{chatId}/{uid}/{id} {
+      allow get: if teamChatMember(chatId);
+      allow create: if request.auth != null && request.auth.uid == uid &&
+        prepared(id,'chat','hub_chat_media/'+chatId+'/'+uid+'/'+id) && validMedia();
+      allow list, update, delete: if false;
+    }
+    match /hub_claim_media/{uid}/{id} {
+      allow get: if teamActive() && teamMe().role == 'office';
+      allow create: if request.auth != null && request.auth.uid == uid &&
+        teamMe().role == 'office' && prepared(id,'claim','hub_claim_media/'+uid+'/'+id) &&
+        request.resource.size <= 25 * 1024 * 1024;
+      allow list, update, delete: if false;
+    }
+  }
+}
