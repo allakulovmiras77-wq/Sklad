@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#101c30"><title>LT СКЛАД · Офис</title>
+<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="office.css?v=11">
+<style>@media(max-width:410px){.team-link{display:none!important}}</style>
+<style>.topnav .plan-tab{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 12px;color:inherit;text-decoration:none;border-radius:12px;font-weight:700;white-space:nowrap}.legacy-unified .chat-sidebar{display:none!important}.legacy-unified .chat-layout{grid-template-columns:minmax(0,1fr)!important}.legacy-unified .chat-head .mobile-back{display:inline-flex!important}.legacy-unified .topnav{display:none}.legacy-unified .chat-pane{display:flex!important}.legacy-unified .topbar .brand small{font-size:12px}@media(max-width:420px){.topnav .plan-tab{padding:7px 5px;font-size:12px}}</style></head>
+<body>
+<div id="office" class="office">
+ <header class="topbar">
+  <a class="back" href="index.html" aria-label="Назад в LT Склад">‹</a>
+  <a class="brand" href="index.html"><img src="icon-192.png" alt=""><span><b>LT СКЛАД</b><small>Рабочий план</small></span></a>
+  <nav class="topnav" aria-label="Разделы"><button type="button" data-act="tab" data-tab="tasks" class="active"><span data-icon="check-square"></span>Задачи <i id="taskBadge" hidden></i></button><a href="work.html?tab=calendar" class="plan-tab" id="calendarTab">Календарь</a></nav>
+  <button class="icon-btn settings-btn" data-act="settings" aria-label="Настройки офиса"><span data-icon="settings"></span></button>
+  <a class="icon-btn team-link" href="team.html" title="LT Связь" aria-label="LT Связь"><span data-icon="users"></span></a><div id="myAvatar" class="me-avatar">LT</div>
+ </header>
+ <main id="mainArea" class="main-area"><div class="loading"><div class="spinner"></div><strong>Подключение к рабочему пространству</strong><small>Проверяем доступ сотрудника</small></div></main>
+</div>
+<dialog id="modal"><div id="modalContent"></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>try{const p=sessionStorage.getItem("lt-main-page");if(p==="indexx1.html")document.querySelectorAll('a[href="index.html"]').forEach(a=>a.href=p)}catch{}</script><script>const officeParams=new URLSearchParams(location.search);if(officeParams.get('tab')==='chat'){if(!officeParams.get('chat'))location.replace('team.html');else{document.body.classList.add('legacy-unified');document.querySelector('.topbar .back').href='team.html';document.querySelector('.topbar .brand').href='team.html';document.querySelector('.topbar .brand small').textContent='LT Связь · офисная беседа';}}</script><script type="module" src="office.js?v=15"></script>
+</body></html>
