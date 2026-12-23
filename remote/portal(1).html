@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121e2e"><meta name="referrer" content="no-referrer">
+<title>LT Remote — удалённая помощь</title>
+<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="./portal.css?v=2">
+<script type="module" src="./portal.js?v=2"></script>
+</head><body>
+<header class="bar"><a class="back" id="back" href="../index.html" aria-label="Вернуться в LT СКЛАД">‹</a><div class="brand"><span>LT</span><div><b>LT Remote</b><small>LIDER TEKSTIL</small></div></div></header>
+<main>
+<section class="headline"><div class="device-symbol" aria-hidden="true"><span class="device-top"></span><span class="device-neck"></span><span class="device-base"></span></div><h1>Удалённая помощь</h1><p>Работайте на компьютере коллеги после его разрешения.</p></section>
+<section class="card"><div class="line"><div><h2>Рабочая учётная запись</h2><p id="identity">Проверяем вход в LT СКЛАД…</p></div><span id="auth-state" class="pill">Ожидание</span></div>
+<div id="account-data" hidden><label for="uid">UID для выдачи права оператору</label><div class="uid"><input id="uid" readonly aria-label="Ваш UID"><button type="button" id="copy-uid" class="quiet">Копировать</button></div></div></section>
+<section class="card connect"><h2>Подключение</h2><ol><li>Сотрудник запускает LT Remote на своём Windows-компьютере.</li><li>Он передаёт вам одноразовый код.</li><li>Откройте подключение, введите код и ключ оператора. Сотрудник подтверждает запрос.</li></ol>
+<button type="button" id="connect" class="primary" disabled>Открыть LT Remote</button>
+<p id="notice" role="status" aria-live="polite">Проверяем настройки сервера…</p></section>
+<details class="card"><summary>Безопасность и печать</summary><p>Без ключа оператора, разрешённой учётной записи LT и согласия сотрудника управление невозможно. Во время сеанса на компьютере видна кнопка остановки.</p><p>Печать запускается внутри удалённого компьютера на его принтере. Перед работой проверьте настройки на тестовом документе.</p></details>
+</main>
+</body></html>
