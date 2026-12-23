@@ -1,0 +1,68 @@
+name: Build LT Remote for Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: remote/host
+        shell: pwsh
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12 x64
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+
+      - name: Check host source
+        run: |
+          foreach ($f in @('host.py', 'protocol.py', 'windows_desktop.py', 'requirements.txt')) {
+            if (-not (Test-Path -LiteralPath $f -PathType Leaf)) {
+              throw "Missing remote/host/$f. Upload the original LT Remote host files first."
+            }
+          }
+          python -m py_compile host.py protocol.py windows_desktop.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install -r requirements.txt "pyinstaller>=6,<7"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import tkinter, PIL.ImageGrab, cryptography, host, protocol, windows_desktop; print('Host imports OK')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build portable Windows executable
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name LT-Remote-Host host.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Check executable and write checksum
+        run: |
+          $exe = 'dist/LT-Remote-Host.exe'
+          if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Executable not found' }
+          python -c "from pathlib import Path; import struct; p=Path('dist/LT-Remote-Host.exe'); b=p.read_bytes(); offset=struct.unpack_from('<I',b,60)[0]; assert b[:2]==b'MZ' and b[offset:offset+4]==b'PE\x00\x00' and struct.unpack_from('<H',b,offset+4)[0]==0x8664; print('Windows x64 PE verified:',p.stat().st_size,'bytes')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $hash = (Get-FileHash -Path $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  LT-Remote-Host.exe" | Set-Content -Path 'dist/SHA256.txt' -Encoding ascii
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: LT-Remote-Host-Windows-x64
+          path: |
+            remote/host/dist/LT-Remote-Host.exe
+            remote/host/dist/SHA256.txt
+          if-no-files-found: error
+          retention-days: 14
