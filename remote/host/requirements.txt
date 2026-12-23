@@ -1,0 +1,2 @@
+Pillow>=11,<14
+cryptography>=44,<51
